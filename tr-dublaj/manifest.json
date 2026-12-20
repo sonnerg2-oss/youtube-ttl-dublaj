@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube TR Dublaj",
+  "version": "0.10",
+  "description": "YouTube videolarını Türkçe altyazıdan sesli okutur, orijinal sesi kısar. Akan metin paneli, ekrana göre otomatik ölçeklenen altyazı ve verimli hız modu.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TR Dublaj"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "parse.js",
+        "themes-data.js",
+        "core.js",
+        "theme.js",
+        "fit.js",
+        "view-flow.js",
+        "speed.js",
+        "speech.js",
+        "engine.js",
+        "content.js"
+      ],
+      "css": [
+        "fonts.css",
+        "overlay.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://*.tts.speech.microsoft.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ]
+}

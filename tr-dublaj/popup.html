@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="popup-fonts.css">
+<style>
+body{font:13px system-ui;width:270px;margin:12px}
+label{display:block;margin:8px 0}
+input[type=range],input[type=password],input[type=text],select{width:100%;box-sizing:border-box}
+hr{border:0;border-top:1px solid #ddd;margin:10px 0}
+small{color:#666}
+.t{font-weight:600;margin-bottom:6px}
+.row{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+.seg{display:flex;gap:4px}
+.seg button{min-width:36px;padding:4px 8px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer;font:inherit}
+.seg button.on{border-color:#1a73e8;box-shadow:0 0 0 1px #1a73e8}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+.themes button{border:1px solid #bbb;border-radius:6px;padding:6px 2px;cursor:pointer;line-height:1.2;font-size:15px}
+.themes button small{display:block;font:10px system-ui;opacity:.8;color:inherit;margin-top:2px}
+.themes button.on{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e8}
+</style></head><body>
+<label><input type="checkbox" id="enabled"> Türkçe dublaj açık</label>
+<label>Orijinal ses seviyesi: <span id="dv"></span>%
+<input type="range" id="duck" min="0" max="60" step="2"></label>
+<hr>
+<div class="t" id="speedHdr">Hız</div>
+<div class="row"><span>Video hızı</span>
+<div class="seg" id="vrate"><button data-v="0.75">0.75</button><button data-v="0.9">0.9</button><button data-v="1">1.0</button></div></div>
+<label>Konuşma hızı (maks): <span id="rv"></span>x
+<input type="range" id="rate" min="1" max="1.5" step="0.1"></label>
+<hr>
+<div class="t">Altyazı</div>
+<div class="row"><span>Görünen satır</span>
+<div class="seg" id="lines"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+<div class="row"><span>Boyut</span>
+<div class="seg" id="size"><button data-v="12">12</button><button data-v="16">16</button><button data-v="18">18</button></div></div>
+<small>Boyut, 960 px'lik oynatıcıdaki puntodur; diğer ekranlarda otomatik ölçeklenir.</small>
+<div class="t" style="margin-top:8px">Tema (oyun şablonları)</div>
+<div class="themes" id="tone"></div>
+<label><input type="checkbox" id="capAuto"> Ekrana göre otomatik ölçekle</label>
+<label><input type="checkbox" id="capHi"> Okunan cümleyi vurgula</label>
+<hr>
+<label>Ses motoru
+<select id="provider"><option value="browser">Tarayıcı (ücretsiz)</option><option value="azure">Azure Neural</option></select></label>
+<div id="az">
+<label>Azure anahtarı<input type="password" id="key"></label>
+<label>Bölge<input type="text" id="region" placeholder="westeurope"></label>
+<label>Ses<select id="voice"><option value="tr-TR-EmelNeural">Emel (kadın)</option><option value="tr-TR-AhmetNeural">Ahmet (erkek)</option></select></label>
+<small>Anahtar sadece bu tarayıcıda saklanır.</small>
+</div>
+<script src="themes-data.js"></script>
+<script src="popup.js"></script></body></html>

@@ -1,0 +1,85 @@
+/* TR Dublaj altyazı paneli (v0.10)
+   Değişkenler theme.js tarafından :root üzerine yazılır:
+   --trdub-size, --trdub-zoom, --trdub-font/weight/fsm/ls, --trdub-fg/hi/panel/act/blur/radius/shadow/edge
+   Otomatik ölçekleme açıkken fit.js ayrıca #movie_player üzerinde --trdub-size, --trdub-pw,
+   --trdub-bottom, --trdub-bottom-hide değerlerini yazar. Panel yüksekliğini view-flow.js verir. */
+
+/* Dublaj metni yüklüyken YouTube'un kendi altyazısını görünmez yap (kaldırma: veri akışı sürsün) */
+html.trdub-on .ytp-caption-window-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Mini oynatıcıda katman gizlenir (dublaj sesi sürer) */
+#movie_player.trdub-mini #trdub-flow { display: none !important; }
+
+/* Satırlar mutlak konumlu; konum ve büyütme yalnızca transform ile (view-flow.js).
+   Tüm satırlar panel genişliğinin 1/zoom'u kadar genişlikte kırılır; aktif satır
+   scale(zoom) ile tam panel genişliğine büyür, böylece yerleşim değişmez. */
+#trdub-flow {
+  --trdub-scale: 1;
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  width: min(var(--trdub-pw, 70%), calc(var(--trdub-size, 16px) * var(--trdub-scale) * 60));
+  bottom: calc(var(--trdub-bottom, 64px) + env(safe-area-inset-bottom, 0px));
+  height: 0;
+  max-height: 60%;
+  z-index: 59;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--trdub-radius, 10px);
+  background: var(--trdub-panel, rgba(0, 0, 0, .36));
+  box-shadow: var(--trdub-edge, none);
+  -webkit-backdrop-filter: blur(var(--trdub-blur, 6px));
+  backdrop-filter: blur(var(--trdub-blur, 6px));
+  font-family: var(--trdub-font, Roboto, "Segoe UI", Arial, sans-serif);
+  font-weight: var(--trdub-weight, 400);
+  letter-spacing: var(--trdub-ls, normal);
+  font-size: calc(var(--trdub-size, 16px) * var(--trdub-scale) * var(--trdub-fsm, 1));
+  transition: bottom .25s ease, height .45s cubic-bezier(.22, .8, .28, 1);
+}
+#movie_player.ytp-autohide #trdub-flow { bottom: calc(var(--trdub-bottom-hide, 28px) + env(safe-area-inset-bottom, 0px)); }
+/* otomatik ölçekleme kapalıyken sabit tam ekran davranışı */
+html:not(.trdub-auto) #movie_player.ytp-fullscreen #trdub-flow { --trdub-scale: 1.5; bottom: 96px; }
+html:not(.trdub-auto) #movie_player.ytp-fullscreen.ytp-autohide #trdub-flow { bottom: 40px; }
+
+.trdub-track {
+  position: absolute;
+  inset: 0;
+}
+.trdub-track .fl {
+  position: absolute;
+  top: 0;
+  width: calc(100% / var(--trdub-zoom, 1.4));
+  left: calc(50% - 50% / var(--trdub-zoom, 1.4));
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% 0;
+  will-change: transform;
+  color: var(--trdub-fg, #EDEDED);
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: var(--trdub-shadow, 0 1px 2px rgba(0, 0, 0, .6));
+  opacity: .8;
+  transition: transform .45s cubic-bezier(.22, .8, .28, 1), opacity .35s ease, color .2s ease;
+}
+.trdub-track .fl > span {
+  display: block;
+  max-width: 100%;
+  padding: .12em .7em;
+  border-radius: calc(var(--trdub-radius, 10px) * .6);
+  transition: background-color .3s ease;
+}
+.trdub-track .fl.past { opacity: .5; }
+.trdub-track .fl.cur { opacity: 1; }
+.trdub-track .fl.hid { opacity: 0; }
+.trdub-track .fl.cur > span { background: var(--trdub-act, rgba(0, 0, 0, .34)); }
+.trdub-track .fl.reading { color: var(--trdub-hi, #FFE08A); }
+
+@media (prefers-reduced-motion: reduce) {
+  #trdub-flow { transition-duration: .01s; }
+  .trdub-track .fl { transition-duration: .01s; }
+}
